@@ -1,0 +1,35 @@
+function checkURL() {
+    const url = document.getElementById('urlInput').value.trim();
+    const result = document.getElementById('result');
+
+    if (!url) {
+        result.textContent = "Please enter a URL.";
+        result.style.color = "red";
+        return;
+    }
+
+    // Simple phishing detection logic
+    const suspiciousKeywords = ["login", "verify", "update", "secure", "bank"];
+    const suspiciousChars = ["@", "-", "_", "1", "0"];
+    let warning = false;
+
+    for (let word of suspiciousKeywords) {
+        if (url.toLowerCase().includes(word)) {
+            warning = true;
+        }
+    }
+
+    for (let char of suspiciousChars) {
+        if (url.includes(char)) {
+            warning = true;
+        }
+    }
+
+    if (warning) {
+        result.textContent = "⚠️ Suspicious URL! Be careful.";
+        result.style.color = "orange";
+    } else {
+        result.textContent = "✅ URL looks safe (basic check).";
+        result.style.color = "green";
+    }
+}
